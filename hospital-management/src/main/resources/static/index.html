@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CarePoint | Hospital Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+        <a class="brand" href="#" data-go="dashboard">
+            <span class="brand-mark">✚</span>
+            <span>care<span>point</span><small>HOSPITAL MANAGEMENT</small></span>
+        </a>
+        <div class="side-label">WORKSPACE</div>
+        <nav class="nav-list">
+            <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span>Dashboard</button>
+            <button class="nav-link" data-page="patients"><span class="nav-icon">♙</span>Patients <span class="nav-count" id="patientNavCount">0</span></button>
+            <button class="nav-link" data-page="doctors"><span class="nav-icon">✚</span>Doctors</button>
+            <button class="nav-link" data-page="departments"><span class="nav-icon">▤</span>Departments</button>
+            <button class="nav-link" data-page="appointments"><span class="nav-icon">▣</span>Appointments</button>
+            <div class="side-label second">CARE & RECORDS</div>
+            <button class="nav-link" data-page="treatments"><span class="nav-icon">♡</span>Treatments</button>
+            <button class="nav-link" data-page="medicines"><span class="nav-icon">✚</span>Medicines</button>
+            <button class="nav-link" data-page="prescriptions"><span class="nav-icon">▧</span>Prescriptions</button>
+            <button class="nav-link" data-page="billing"><span class="nav-icon">▤</span>Billing</button>
+        </nav>
+        <div class="sidebar-bottom">
+            <div class="help-card"><div class="help-icon">✦</div><strong>CarePoint workspace</strong><p>Manage hospital records in one place.</p><span>Local development</span></div>
+            <div class="profile"><div class="avatar">AD</div><div><strong>Administrator</strong><small>Hospital Admin</small></div></div>
+        </div>
+    </aside>
+
+    <main class="main-area">
+        <header class="topbar">
+            <button class="mobile-menu" id="menuToggle" aria-label="Toggle menu">☰</button>
+            <div class="breadcrumb">Workspace <span>/</span> <strong id="breadcrumbTitle">Dashboard</strong></div>
+            <div class="top-actions"><div class="system-status"><i></i> System operational</div><div class="top-avatar">AD</div></div>
+        </header>
+
+        <div class="page-content">
+            <section class="page-section active" id="page-dashboard">
+                <div class="welcome-row">
+                    <div><p class="eyebrow" id="todayLabel">HOSPITAL OVERVIEW</p><h1>Good day, Admin <span>✦</span></h1><p class="subheading">Here’s what’s happening at your hospital today.</p></div>
+                    <button class="primary-button" data-go="patients">＋ Add new patient</button>
+                </div>
+                <div class="stats-grid">
+                    <article class="stat-card"><div class="stat-top"><span>Total patients</span><span class="stat-icon blue">♙</span></div><div class="stat-value" id="totalPatients">—</div><div class="stat-foot">Registered patient records</div></article>
+                    <article class="stat-card"><div class="stat-top"><span>Doctors</span><span class="stat-icon violet">✚</span></div><div class="stat-value" id="totalDoctors">—</div><div class="stat-foot">Doctor records in system</div></article>
+                    <article class="stat-card"><div class="stat-top"><span>Appointments</span><span class="stat-icon orange">▣</span></div><div class="stat-value" id="totalAppointments">—</div><div class="stat-foot">Appointment records</div></article>
+                    <article class="stat-card"><div class="stat-top"><span>Departments</span><span class="stat-icon teal">▤</span></div><div class="stat-value" id="totalDepartments">—</div><div class="stat-foot">Hospital departments</div></article>
+                </div>
+                <div class="content-grid">
+                    <article class="panel recent-panel">
+                        <div class="panel-heading"><div><h2>Recent patients</h2><p>Latest patient records added to the system</p></div><button class="text-button" data-go="patients">View all →</button></div>
+                        <div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>AGE</th><th>GENDER</th><th>PHONE</th><th>ADDRESS</th></tr></thead><tbody id="recentPatients"><tr><td colspan="5" class="empty-cell">Loading patients…</td></tr></tbody></table></div>
+                    </article>
+                    <article class="panel quick-panel"><div class="panel-heading"><div><h2>Quick actions</h2><p>Common tasks, one click away</p></div></div>
+                        <button class="quick-action" data-go="patients"><span class="quick-icon blue">＋</span><span><strong>Register patient</strong><small>Add a new patient record</small></span><b>→</b></button>
+                        <button class="quick-action" data-go="appointments"><span class="quick-icon purple">▣</span><span><strong>Manage appointments</strong><small>View scheduled visits</small></span><b>→</b></button>
+                        <button class="quick-action" data-go="doctors"><span class="quick-icon green">✚</span><span><strong>Doctor directory</strong><small>Browse hospital doctors</small></span><b>→</b></button>
+                    </article>
+                </div>
+                <div class="bottom-banner"><div class="banner-symbol">✚</div><div><strong>Care that’s connected.</strong><p>Manage patient information and hospital operations from one place.</p></div><span class="banner-decoration">carepoint</span></div>
+            </section>
+
+            <section class="page-section" id="page-patients">
+                <div class="page-title-row"><div><p class="eyebrow">PATIENT MANAGEMENT</p><h1>Patients</h1><p class="subheading">Manage patient information and records.</p></div><button class="primary-button" id="addPatientBtn">＋ Add patient</button></div>
+                <div class="panel table-panel">
+                    <div class="panel-heading patient-toolbar"><div><h2>All patients <span class="count-pill" id="patientCount">0</span></h2><p>Patient directory and contact details</p></div>
+                        <div class="toolbar-actions"><label class="search-box"><span>⌕</span><input id="patientSearch" type="search" placeholder="Search patients..."></label><button class="outline-button" id="refreshPatients">↻ Refresh</button></div>
+                    </div>
+                    <div class="table-wrap"><table><thead><tr><th>PATIENT</th><th>AGE</th><th>GENDER</th><th>PHONE</th><th>ADDRESS</th><th class="align-right">ACTIONS</th></tr></thead><tbody id="patientsTable"><tr><td colspan="6" class="empty-cell">Loading patients…</td></tr></tbody></table></div>
+                    <div class="table-footer"><span id="tableSummary">Showing patient records</span><span class="api-note"><i></i> Connected to local database API</span></div>
+                </div>
+            </section>
+
+            <section class="page-section" id="page-placeholder">
+                <div class="page-title-row"><div><p class="eyebrow">HOSPITAL OPERATIONS</p><h1 id="placeholderTitle">Module</h1><p class="subheading" id="placeholderDescription">Manage hospital records.</p></div></div>
+                <div id="moduleContent"></div>
+            </section>
+        </div>
+        <footer class="footer"><span>© 2026 CarePoint Hospital Management</span><span>Local development environment <i></i></span></footer>
+    </main>
+</div>
+
+<div class="modal-backdrop" id="patientModal">
+    <div class="modal">
+        <div class="modal-header"><div><p class="eyebrow">PATIENT DETAILS</p><h2 id="modalTitle">Add new patient</h2></div><button class="close-button" id="closeModal" aria-label="Close">×</button></div>
+        <form id="patientForm"><input type="hidden" id="patientId">
+            <div class="form-grid">
+                <label class="field full">Full name<input id="patientName" required maxlength="100" placeholder="Enter patient's full name"></label>
+                <label class="field">Age<input id="patientAge" type="number" min="0" max="120" required></label>
+                <label class="field">Gender<select id="patientGender" required><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select></label>
+                <label class="field full">Phone number<input id="patientPhone" required maxlength="20"></label>
+                <label class="field full">Address<input id="patientAddress" required maxlength="200"></label>
+            </div>
+            <div class="form-error" id="formError"></div>
+            <div class="modal-actions"><button type="button" class="outline-button" id="cancelModal">Cancel</button><button type="submit" class="primary-button" id="savePatient">Save patient</button></div>
+        </form>
+    </div>
+</div>
+<div class="modal-backdrop" id="genericModal">
+    <div class="modal">
+        <div class="modal-header"><div><p class="eyebrow">HOSPITAL RECORD</p><h2 id="genericModalTitle">Add record</h2></div><button class="close-button" id="genericClose" aria-label="Close">×</button></div>
+        <form id="genericForm"><div class="form-grid" id="genericFields"></div><div class="form-error" id="genericError"></div>
+            <div class="modal-actions"><button type="button" class="outline-button" id="genericCancel">Cancel</button><button type="submit" class="primary-button" id="genericSave">Save</button></div>
+        </form>
+    </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="script.js"></script>
+</body>
+</html>
